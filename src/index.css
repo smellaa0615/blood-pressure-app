@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+
+  /* Calm clinical-warm surface & brand tokens */
+  --color-canvas: #f5f7f5;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f0f3f1;
+  --color-border-subtle: #e3e8e5;
+  --color-border-strong: #cdd5d0;
+
+  --color-ink: #17211d;
+  --color-ink-secondary: #4e5d56;
+  --color-ink-muted: #76857e;
+
+  --color-brand: #1e6f64;
+  --color-brand-hover: #17584f;
+  --color-brand-soft: #e8f3f1;
+  --color-brand-ink: #144f47;
+
+  /* Blood pressure semantic tokens (Taiwan HBPM 2022) */
+  --color-bp-low: #3b6fa0;
+  --color-bp-low-bg: #eef4fa;
+  --color-bp-normal: #1f8558;
+  --color-bp-normal-bg: #ebf7f1;
+  --color-bp-elevated: #b37806;
+  --color-bp-elevated-bg: #fdf6e6;
+  --color-bp-stage1: #c45819;
+  --color-bp-stage1-bg: #fdf0e8;
+  --color-bp-stage2: #b93838;
+  --color-bp-stage2-bg: #fcecec;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  button:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--color-brand) 60%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft depth for elevated journal cards */
+.card-surface {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: 0 1px 2px rgba(23, 33, 29, 0.03), 0 4px 16px -6px rgba(23, 33, 29, 0.04);
+}
+
+.safe-pb {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.safe-pt {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+/* Gentle entrance animation */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modal-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cdd5d0;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #aeb8b2;
+}
+
+/* Dedicated A4 print layout for clinic visits */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 10pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .card-surface {
+    box-shadow: none !important;
+    border-color: #d1d5db !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
